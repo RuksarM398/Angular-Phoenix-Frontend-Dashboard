@@ -1,0 +1,185 @@
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  padding: 0px !important;
+}
+
+.table-responsive {
+  overflow: auto;
+}
+
+.mat-header-cell,
+.mat-cell {
+  text-align: left;
+  padding: 8px;
+}
+
+::ng-deep .mat-datepicker-content .mat-calendar {
+  width: 233px !important;
+  height: 270px !important;
+}
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  font-size: 10px !important;
+  text-align: center !important;
+
+}
+
+.btn-small {
+  padding: 5px 11px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.mat-mdc-dialog-inner-container {
+  width: 100vw !important;
+  height: 900px !important;
+}
+.table-height{
+  height: 800px;
+  max-height: 800px;
+  overflow-y: auto;
+}
+
+mat-dialog-container {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+}
+
+mat-dialog-content{
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 8px; 
+  padding: 20px;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-width {
+  width: 500px; 
+}
+
+button {
+  align-self: flex-start; 
+  margin-top: -2px;
+}
+
+.overall_performance {
+  color: #7c8fac;
+}
+
+.daily-performance-class {
+  margin-top: 10px !important;
+}
+
+.form-fields-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  align-items: center !important;
+}
+
+.container-class {
+  max-width: 1200px !important;
+  margin-top: 10px !important;
+}
+
+.row-items {
+  width: 100px !important;
+  font-size: 12px !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+  margin-left: 35px !important
+}
+
+.row-bidding-item {
+  width: 290px !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.search-bidding-input {
+  width: 288px !important;
+}
+
+::ng-deep .highlight-border .mat-mdc-text-field-wrapper {
+  border: 2px solid rgb(0, 68, 255) !important;
+  border-radius: 10px;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: rgb(255, 255, 255) !important;
+  font-weight: bold !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+.inputFont {
+  font-size: 10px !important;
+}
+
+.row-bid-Budget-items {
+  width: 100px !important;
+  font-size: 12px !important;
+  margin-top: -10px !important;
+  margin-bottom: 10px !important;
+  margin-left: 35px !important
+}
+
+::ng-deep .error-snackbar.mat-mdc-snack-bar-container {
+  font-weight: bold;
+  text-align: center;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+  color: white !important;
+  background-color: #d32f2f !important;
+}
+
+::ng-deep .mat-mdc-snackbar-surface {
+  height: 30px !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  line-height: 1 !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled).mat-unthemed {
+  color: white !important;
+  background-color: #d32f2f !important;
+  height: 30px !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container{
+  margin: 300px !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mdc-snackbar__label {
+  font-size: 12px !important;
+}
+
+::ng-deep .red-toggle .mdc-switch__handle::before {
+  background-color: red !important;
+}
+
+input {
+  background-color: #19283808 !important;
+}

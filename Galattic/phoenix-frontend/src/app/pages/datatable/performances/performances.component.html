@@ -1,0 +1,823 @@
+<!--1st Row -->
+<div class="row form-fields-row">
+  <div class="filter-width-single">
+    <app-date-picker (dateSelected)="onDateSelected($event)" [addDefaultDate]="selectedDate"></app-date-picker>
+  </div>
+  
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Networks</mat-label>
+      <mat-select
+        panelClass="custom-dropdown-width"
+        [(ngModel)]="selectedNetworks"
+        multiple
+        placeholder="Choose options"
+        (ngModelChange)="onFiltersChange('network__in', $event)"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchNetwork" placeholder="Search Network..." (input)="searchNetworkFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let network of filteredNetworks" [value]="network">
+          {{ network.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Agency Feeds</mat-label>
+      <mat-select
+        [(ngModel)]="selectedAgencyFeeds"
+        multiple
+        placeholder="Choose options"
+        (ngModelChange)="onFiltersChange('agency_feed__in', $event)"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchAgencyFeeds" placeholder="Search Agency Feeds..." (input)="searchAgencyFeedFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let agencyFeed of filteredAgencyFeeds" [value]="agencyFeed.id">
+          {{ agencyFeed.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Products</mat-label>
+      <mat-select
+        [(ngModel)]="selectedProducts"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchProducts" placeholder="Search Products..." (input)="searchProductsFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let product of filteredProducts" [value]="product.id">
+          {{ product.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Countries</mat-label>
+      <mat-select
+        [(ngModel)]="selectedCountries"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchCountries" placeholder="Search Countries..." (input)="searchCountriesFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let country of filteredCountries" [value]="country.id">
+          {{ country.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Accounts</mat-label>
+      <mat-select
+        [(ngModel)]="selectedAccounts"
+        (ngModelChange)="onFiltersChange('account__in', $event)"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchAccounts" placeholder="Search Accounts..." (input)="searchAccountsFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let account of filteredAccounts" [value]="account.id">
+          {{ account.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Bidding Strategy</mat-label>
+      <mat-select
+        [(ngModel)]="selectedBiddingStrategies"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchBiddingStrategy" placeholder="Search Bidding Strategy..." (input)="searchBiddingStrategiesFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let biddingStrategy of filteredBiddingStrategy" [value]="biddingStrategy.id">
+          {{ biddingStrategy.code }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Currency</mat-label>
+      <mat-select
+        [(ngModel)]="selectedCurrency"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchCurrency" placeholder="Search Currency..." (input)="searchCurrencyFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let currency of filteredCurrency" [value]="currency.id">
+          {{ currency.to_currency_code }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single">
+    <mat-form-field appearance="outline" appearance="outline" class="w-100">
+      <mat-label>Users</mat-label>
+      <mat-select
+        [(ngModel)]="selectedUsers"
+        multiple
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-form-field appearance="outline" class="search-input">
+          <input matInput [(ngModel)]="searchUser" placeholder="Search User..." (input)="searchUserFilters()">
+        </mat-form-field>
+        <mat-option *ngFor="let user of filteredUsers" [value]="user.id">
+          {{ user.username }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-margins">
+    <button mat-raised-button color="primary" (click)="onFiltersButton()">
+      Filter
+    </button>
+  </div>
+</div>
+
+<!--2nd Row -->
+<div class="row form-fields-row">
+  <div class="filter-margins">
+    <button mat-raised-button color="primary" (click)="onclearFilterAction('close')">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="filter-width">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-select
+        [(ngModel)]="selectedFilterKey"
+        (ngModelChange)="onKeySelection('FilterKeys', $event)"
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-option *ngFor="let Filterkey of FilterKeys" [value]="Filterkey.value">
+          {{ Filterkey.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width" *ngIf="numericOperatorVisible">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-select
+        [(ngModel)]="selectedNumericOperator"
+        (ngModelChange)="onSelectedNumericOperator('numeric_Operators', $event)"
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-option *ngFor="let numericOperator of numericOperators" [value]="numericOperator">
+          {{ numericOperator.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width" *ngIf="stringOperatorVisible">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-select
+        [(ngModel)]="selectedStringOperator"
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-option *ngFor="let stringOperator of stringOperators" [value]="stringOperator">
+          {{ stringOperator.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="date_created_from" *ngIf="isDateVisible">
+    <app-date-picker (dateSelected)="onSelectedCreatedDate($event)" [addDefaultDate]="selectedCreatedDate"></app-date-picker>
+  </div>
+
+  <div class="filter-width" *ngIf="isFieldOperatorCheck">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-select
+        [(ngModel)]="selectedSecondFilterKey"
+        placeholder="Choose options"
+        panelClass="custom-dropdown-width"
+      >
+        <mat-option *ngFor="let numericFilterKey of numericFilterKeys" [value]="numericFilterKey.value">
+          {{ numericFilterKey.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="multiplication"  *ngIf="isFieldOperatorCheck">
+    {{"×"}}
+  </div>
+  
+  <div class="filter-width" *ngIf="isInputVisible">
+    <mat-form-field class="w-100" appearance="outline">
+      <input matInput [(ngModel)]="factorFilter"/>
+    </mat-form-field>
+  </div>
+
+  <div class="multiplication"  *ngIf="isFieldOperatorCheck">
+    {{"+"}}
+  </div>
+  <div class="filter-width" *ngIf="isFieldOperatorCheck">
+    <mat-form-field class="w-100" appearance="outline">
+      <input matInput [(ngModel)]="addendumFilter"/>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-margins">
+    <button mat-raised-button color="primary" (click)="onCheckFilterAction('check')">
+      <mat-icon>check</mat-icon>
+    </button>
+  </div>
+</div>
+
+<!--2nd Row  Part-A-->
+<div *ngIf="isFilterCheck">
+  <div class="row form-fields-row" *ngIf="!isThirdFilterClose">
+    <div class="filter-margins">
+      <button mat-raised-button color="primary" (click)="onCloseFilterAction('close')">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="filter-width">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-select
+          [(ngModel)]="secondSelectedFilterKey"
+          (ngModelChange)="onSecondKeySelection('SecondFilterKeys', $event)"
+          placeholder="Choose options"
+          panelClass="custom-dropdown-width"
+        >
+          <mat-option *ngFor="let secondFilterKey of secondFilterKeys" [value]="secondFilterKey.value">
+            {{ secondFilterKey.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  
+    <div class="filter-width" *ngIf="numericSecondOperatorVisible">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-select
+          [(ngModel)]="secondSelectedNumericOperator"
+          (ngModelChange)="onSecondNumericOperator('second_Numeric_Operators', $event)"
+          placeholder="Choose options"
+          panelClass="custom-dropdown-width"
+        >
+          <mat-option *ngFor="let numericOperator of numericOperators" [value]="numericOperator">
+            {{ numericOperator.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-width" *ngIf="stringSecondOperatorVisible">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-select
+          [(ngModel)]="selectedSecondStringOperator"
+          placeholder="Choose options"
+          panelClass="custom-dropdown-width"
+        >
+          <mat-option *ngFor="let stringSecondOperator of stringSecondOperators" [value]="stringSecondOperator">
+            {{ stringSecondOperator.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="date_created_from" *ngIf="isSecondDateVisible">
+      <app-date-picker (dateSelected)="onSecondSelectedCreatedDate($event)" [addDefaultDate]="secondSelectedCreatedDate"></app-date-picker>
+    </div>
+  
+    <div class="filter-width" *ngIf="isSecondFieldOperatorCheck">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-select
+          [(ngModel)]="selectedThirdFilterKey"
+          placeholder="Choose options"
+          panelClass="custom-dropdown-width"
+        >
+          <mat-option *ngFor="let Filterkey of FilterKeys" [value]="Filterkey.value">
+            {{ Filterkey.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="multiplication"  *ngIf="isSecondFieldOperatorCheck">
+      {{"×"}}
+    </div>
+  
+    <div class="filter-width" *ngIf="isSecondInputVisible">
+      <mat-form-field class="w-100" appearance="outline">
+        <input matInput [(ngModel)]="secondFactorFilter"/>
+      </mat-form-field>
+    </div>
+  
+    <div class="multiplication"  *ngIf="isSecondFieldOperatorCheck">
+      {{"+"}}
+    </div>
+    <div class="filter-width" *ngIf="isSecondFieldOperatorCheck">
+      <mat-form-field class="w-100" appearance="outline">
+        <input matInput [(ngModel)]="secondAddendumFilter"/>
+      </mat-form-field>
+    </div>
+    
+  </div>
+</div>
+
+<!-- 3rd Row -->
+<div class="row form-fields-row">
+  <div class="filter-width-3rdRow">
+    <ng-container matColumnDef="status">
+      <td mat-cell><mat-slide-toggle [(ngModel)]="showingActive">Showing Active</mat-slide-toggle></td>
+    </ng-container>
+  </div>
+
+  <div class="filter-width-3rdRow">
+    <ng-container matColumnDef="status">
+      <td mat-cell><mat-slide-toggle [(ngModel)]="showingPaused">Showing Paused</mat-slide-toggle></td>
+    </ng-container>
+  </div>
+
+  <div class="filter-width-3rdRow">
+    <ng-container matColumnDef="status">
+      <td mat-cell><mat-slide-toggle [(ngModel)]="showingRemoved">Showing Removed</mat-slide-toggle></td>
+    </ng-container>
+  </div>
+</div>
+
+<div *ngIf="!dataLoaded">Loading....</div>
+
+<!-- Table -->
+<mat-card class="cardWithShadow" *ngIf="dataLoaded">
+  <mat-card-content class="p-24" >
+    <div class="table-responsive">
+      <table
+        mat-table
+        class="w-100"
+        [dataSource]="dataSource"
+        multiTemplateDataRows
+      >
+        <ng-container matColumnDef="expand">
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">
+            &nbsp;
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <button
+              mat-icon-button
+              aria-label="expand row"
+              [disabled]="element.route_hash.main_entities[0].status === 'REMOVED'"
+              (click)="
+                expandedElement = expandedElement === element ? null : element;
+                $event.stopPropagation();
+              ">
+              <mat-icon
+                *ngIf="expandedElement !== element">keyboard_arrow_right</mat-icon>
+              <mat-icon
+                *ngIf="expandedElement === element">keyboard_arrow_down</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="expandedDetail">
+          <td
+            mat-cell
+            *matCellDef="let element"
+            [attr.colspan]="columnsToDisplay.length + 1"
+          >
+            <div
+              [@detailExpand]="
+                element === expandedElement ? 'expanded' : 'collapsed'
+              ">
+              <div class="p-15 rounded b-1 m-b-16 m-x-18">
+                <div class="d-flex align-items-center gap-12">
+                  <button mat-stroked-button color="warn" class="btn-small" (click)="deleteMainEntity(element.route_hash.main_entities[0].id)">
+                    <mat-icon>delete</mat-icon> Delete</button>
+                  <div>
+                  </div>
+                </div>
+                <div class="cardWithShadow " id="expand_div">
+                  <div class="row ">
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Hash</div>
+                      <div>{{element.route_hash.id}}</div>
+                    </div>
+                    
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Account</div>
+                      <div>{{element.route_hash.main_entities[0].account.name}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Account Currency</div>
+                      <div>{{element.route_hash.main_entities[0].account.currency_code}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Account Ads in Review Count</div>
+                      <div>{{element.route_hash.main_entities[0].account.ads_in_review_count}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Account Ads in Total Count</div>
+                      <div>{{element.route_hash.main_entities[0].account.ads_total_count / element.route_hash.main_entities[0].account.ads_limit}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Account Ads in Review Count</div>
+                      <div>{{element.route_hash.main_entities[0].account.ads_in_review_count}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Acoount Sync Ended Date</div>
+                      <div>{{element.route_hash.main_entities[0].account.sync_ended_on_datetime}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Acoount Sync Entities Ended Date</div>
+                      <div>{{element.route_hash.main_entities[0].account.sync_entities_ended_on_datetime}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Final URL</div>
+                      <div>{{element.route_hash.main_entities[0].final_url_value}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Is Eligible to Run</div>
+                      <div>{{element.route_hash.main_entities[0].is_eligible_to_run}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Approval Statuses</div>
+                      <div>{{element.route_hash.main_entities[0].approval_statuses_list}}</div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-3 col-sm-3 m-b-16">
+                      <div class="f-w-600">Delivery Status</div>
+                      <div>{{element.route_hash.main_entities[0].delivery_status}}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr
+          mat-header-row
+          *matHeaderRowDef="columnsToDisplayWithExpand">
+        </tr>
+
+        <tr
+          mat-row
+          *matRowDef="let element; columns: columnsToDisplayWithExpand"
+          class="example-element-row"
+          [class.example-expanded-row]="expandedElement === element">
+        </tr>
+
+        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']"
+          class="example-detail-row">
+        </tr>
+
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Edit</th>
+          <td mat-cell *matCellDef="let element" class="action-link">
+            <a 
+              class="cursor-pointer" 
+              (click)="element.route_hash.main_entities[0].status !== 'REMOVED' && openDialog('View', element)"
+              [ngStyle]="{'pointer-events': element.route_hash.main_entities[0].status === 'REMOVED' ? 'none' : 'auto', 'color': element.route_hash.main_entities[0].status === 'REMOVED' ? 'grey' : ''}">
+              <i-tabler name="eye" class="icon-18"></i-tabler>
+            </a>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">#</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="info">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Info</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="material-icons" *ngIf="element.route_hash.network.code === 'FBA'">facebook</span>
+            <span class="material-icons" *ngIf="element.route_hash.network.code === 'GDN'">g_mobiledata</span>
+            <span class="material-icons" *ngIf="element.route_hash.main_entities[0].is_eligible_to_run === false">warning</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="country">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Country</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].subdomain_locale.country.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="product">
+          <th mat-header-cell *matHeaderCellDef  class="f-s-16 f-w-600">Product</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.product.code }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Status</th>
+          <td mat-cell *matCellDef="let element">
+          <mat-slide-toggle
+            [checked]="element.route_hash.main_entities[0].status === 'ACTIVE'"
+            [disabled]="element.route_hash.main_entities[0].status === 'REMOVED' || element.route_hash.main_entities[0].state_is_status_dirty"
+            [ngClass]="{ 'red-toggle': element.route_hash.main_entities[0].status === 'REMOVED' }"
+            (change)="toggleOptimization($event, element)">
+          </mat-slide-toggle>
+          </td>
+        </ng-container>      
+
+        <ng-container matColumnDef="keyword">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Keyword</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].keyword.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="revenue">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Revenue
+            <div class="overall_performance">{{overallPerformance.sum_revenue_amount_net}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.revenue_amount_net }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cost">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Cost
+            <div class="overall_performance">{{overallPerformance.sum_cost_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cost_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="profit">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Profit
+            <div class="overall_performance">{{overallPerformance.sum_profit}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span [ngClass]="{'negative': element.profit < 0, 'positive': element.profit >= 0}">
+              {{ element.profit }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="roi">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            ROI
+            <div class="overall_performance">{{overallPerformance.avg_roi}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span [ngClass]="{'negative': element.roi < 0, 'positive': element.roi >= 0}">
+              {{ (element.roi* 100).toFixed(2) }}%
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="bidding">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Bidding Strategy</th>
+          <td mat-cell *matCellDef="let element; let i = index">
+            <mat-form-field class="w-100 table-option" appearance="outline" [ngClass]="{'highlight-border': element.biddingHighlight}">
+              <mat-select
+                #biddingInput
+                class="inputFont"
+                [attr.id]="element.route_hash.main_entities[0].bidding_strategy.id + '_' + element.id"
+                panelClass="custom-bidding-width"
+                [(ngModel)]="element.route_hash.main_entities[0].bidding_strategy.id"
+                (openedChange)="onBiddingSelectOpened($event, element)"
+                (selectionChange)="onBiddingStrategyChange($event, element)"
+                (keydown.enter)="onEnterKeyPress($event, element, biddingInput.value)"
+                [disabled]="!element.route_hash.main_entities[0].bidding_strategy.is_bid_handled || element.route_hash.main_entities[0].status === 'REMOVED'"
+              >
+                <mat-form-field class="search-bidding-input">
+                  <input matInput [(ngModel)]="searchbiddingStrategies" placeholder="Search bidding Strategy...." (input)="searchTableBiddingStrategies(element.route_hash.main_entities[0].bidding_strategy.dealer.id)">
+                </mat-form-field>
+                <mat-option *ngFor="let BidStrategy of filteredbiddingStrategies[element.route_hash.main_entities[0].bidding_strategy.dealer.id]" [value]="BidStrategy.id">
+                  {{ BidStrategy.code }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="bid">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Bid
+            <div class="overall_performance">{{overallPerformance.avg_prop_bid_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element; let i = index" colspan="1">
+            <mat-form-field appearance="outline" class="w-100 custom-bid-budget-width" [ngClass]="{'highlight-border': element.bidHighlight}">
+              <input  
+                #bidInput
+                matInput
+                class="inputFont"
+                [attr.id]="element.route_hash.main_entities[0].bidding_strategy.id + '_' + element.id"
+                [(ngModel)]="element.route_hash.main_entities[0].bid_amount" 
+                type="number" 
+                step="0.01" 
+                placeholder="Enter Bid" 
+                min="0"
+                (focus)="storeOldBidValue(element)"
+                (blur)="onBidChange(element, bidInput.value)"
+                (keydown.enter)="onEnterKeyPress($event, element, bidInput.value)"
+                [readonly]="!element.route_hash.main_entities[0].bidding_strategy.is_bid_handled"
+                [disabled]="
+                  !element.route_hash.main_entities[0].bidding_strategy.is_bid_handled || 
+                  element.route_hash.main_entities[0].status === 'REMOVED' || 
+                  element.disableBidInput || 
+                  element.route_hash.main_entities[0].state_is_bidding_dirty
+                "
+              >
+            </mat-form-field>          
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="budget">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Budget
+            <div class="overall_performance">{{overallPerformance.avg_prop_budget_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element; let i = index" colspan="1">
+            <mat-form-field appearance="outline" class="w-100 custom-bid-budget-width" [ngClass]="{'highlight-border': element.budgetHighlight}">
+              <input
+                #budgetInput  
+                matInput
+                [attr.id]="element.route_hash.main_entities[0].bidding_strategy.id + '_' + element.id"
+                class="inputFont"
+                [(ngModel)]="element.route_hash.main_entities[0].budget_amount" 
+                type="number" 
+                step="0.01" 
+                placeholder="Enter Budget" 
+                min="0"
+                (focus)="storeOldBudgetValue(element)"
+                (blur)="onBudgetChange(element, budgetInput.value)"
+                (keydown.enter)="onEnterKeyPress($event, element, budgetInput.value)"
+                [disabled]="
+                  element.route_hash.main_entities[0].status === 'REMOVED' || 
+                  element.disableBudgetInput  || 
+                  element.route_hash.main_entities[0].state_is_budget_dirty
+                "
+              >
+            </mat-form-field>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CkI_R
+            <div class="overall_performance">{{overallPerformance.sum_clicks_in_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_r | number: '1.0-0' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CkI_C
+          <div class="overall_performance">{{overallPerformance.sum_clicks_in_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.clicks_in_c | number: '1.0-0' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_r">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CkO_R
+          <div class="overall_performance">{{overallPerformance.sum_clicks_out_r}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.clicks_out_r | number: '1.0-0' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CkO_C
+          <div class="overall_performance">{{overallPerformance.sum_clicks_out_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.clicks_out_c | number: '1.0-0' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cr_r">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CR_R
+          <div class="overall_performance">{{overallPerformance.avg_cr_r}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cr_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cr_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CR_C
+          <div class="overall_performance">{{overallPerformance.avg_cr_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cr_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cir">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CiR
+          <div class="overall_performance">{{overallPerformance.avg_clicks_in_ratio}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.clicks_in_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cor">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CoR
+          <div class="overall_performance">{{overallPerformance.avg_clicks_out_ratio}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.clicks_out_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_r">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CPC_R
+          <div class="overall_performance">{{overallPerformance.avg_cpc_r}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cpc_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CPC_C
+          <div class="overall_performance">{{overallPerformance.avg_cpc_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_r">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CPA_R
+          <div class="overall_performance">{{overallPerformance.avg_cpa_r}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cpa_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          CPA_C
+          <div class="overall_performance">{{overallPerformance.avg_cpa_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.cpa_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          RPC
+          <div class="overall_performance">{{overallPerformance.avg_rpc}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.rpc }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc_c">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          RPC_C
+          <div class="overall_performance">{{overallPerformance.avg_rpc_c}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.rpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rps">
+        <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+          RPS
+          <div class="overall_performance">{{overallPerformance.avg_rps}}</div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.rps }}</td>
+        </ng-container>
+      </table>
+      <div class="pagination-container">
+        <mat-paginator 
+          [length]="totalItems"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="pageSizeOptions"
+          (page)="onPageChange($event)"
+        >
+        </mat-paginator>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

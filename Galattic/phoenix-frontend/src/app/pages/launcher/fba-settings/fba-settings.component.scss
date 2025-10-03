@@ -1,0 +1,44 @@
+.fba-settings-container {
+    padding: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+mat-form-field {
+    flex: 1;
+}
+
+h3 {
+    margin: 24px 0 16px;
+    color: #eaeff4;
+    font-weight: 500;
+}
+
+.card-title {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    margin: 8px 16px;
+    width: calc(100% - 32px);
+}
+
+::ng-deep .mat-mdc-select-panel {
+    min-width: calc(100% + 32px) !important;
+    margin: 0 -16px;
+}
+
+.mat-mdc-select-panel mat-option {
+    padding: 0 16px;
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+    padding: 0 12px;
+}

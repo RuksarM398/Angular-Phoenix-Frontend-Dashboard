@@ -1,0 +1,309 @@
+<div class="fba-settings-container">
+  <form [formGroup]="fbaForm" (ngSubmit)="onSubmit()">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title class="card-title">Edit FBA Settings</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <!-- Basic Settings -->
+        <div class="form-row">
+          <!-- Network -->
+          <mat-form-field appearance="outline">
+            <mat-label>Network</mat-label>
+            <mat-select formControlName="networkId" required>
+              <mat-option>None</mat-option>
+              <mat-option *ngFor="let network of networks" [value]="network.id">
+                {{network.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <!-- Owner -->
+          <mat-form-field appearance="outline">
+            <mat-label>Owner</mat-label>
+            <mat-select formControlName="owner_id" required>
+              <mat-option>None</mat-option>
+              <mat-form-field appearance="outline" class="search-input">
+                <input matInput (keyup)="filterOwners($event)" placeholder="Search owners...">
+              </mat-form-field>
+              <mat-option *ngFor="let owner of filteredOwners" [value]="owner.id">
+                {{owner.name}} ({{getOwnerTypeDisplay(owner.type)}})
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <!-- Partner -->
+          <mat-form-field appearance="outline">
+            <mat-label>Partner</mat-label>
+            <mat-select formControlName="partner" required>
+              <mat-form-field appearance="outline" class="search-input">
+                <input matInput (keyup)="filterPartners($event)" placeholder="Search partners...">
+              </mat-form-field>
+              <mat-option *ngFor="let partner of filteredPartners" [value]="partner.id">
+                {{partner.code}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <!-- <mat-form-field appearance="outline">
+            <mat-label>Ad Type</mat-label>
+            <mat-select formControlName="ad_type" required>
+              <mat-option *ngFor="let type of adTypes" [value]="type">
+                {{type}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+
+          <mat-form-field appearance="outline">
+            <mat-label>URL Rotation Type</mat-label>
+            <mat-select formControlName="urlrotation_type" required>
+              <mat-option *ngFor="let type of urlRotationTypes" [value]="type">
+                {{type}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div class="checkbox-field">
+            <mat-checkbox formControlName="isactive" color="primary">
+              Is Active
+            </mat-checkbox>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Business Managers</mat-label>
+            <mat-select formControlName="business_managers" multiple required>
+              <mat-option *ngFor="let manager of businessManagers?.length ? businessManagers : []" [value]="manager.id">
+                {{ manager.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      
+        <!-- Network Settings -->
+        <div formGroupName="network_settings">
+          <!-- Only show network settings for Facebook -->
+          <ng-container *ngIf="fbaForm.get('network')?.value?.name?.toLowerCase().includes('facebook')">
+            <h3>Network Settings</h3>
+            
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Ad Multiplier</mat-label>
+                <mat-select formControlName="ad_multiplier" required>
+                  <mat-option *ngFor="let multiplier of adMultiplierRange" [value]="multiplier">
+                    {{multiplier}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Creative Type</mat-label>
+                <mat-select formControlName="creative_type" required>
+                  <mat-option *ngFor="let type of creativeTypes" [value]="type.value">
+                    {{type.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Campaign Status</mat-label>
+                <mat-select formControlName="campaign_status" required>
+                  <mat-option *ngFor="let status of adStatusOptions" [value]="status.value">
+                    {{status.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Adset Status</mat-label>
+                <mat-select formControlName="adset_status" required>
+                  <mat-option *ngFor="let status of adStatusOptions" [value]="status.value">
+                    {{status.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Ad Status</mat-label>
+                <mat-select formControlName="ad_status" required>
+                  <mat-option *ngFor="let status of adStatusOptions" [value]="status.value">
+                    {{status.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Min Age</mat-label>
+                <input matInput type="number" formControlName="min_age" required min="13" max="65">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Max Age</mat-label>
+                <input matInput type="number" formControlName="max_age" required min="13" max="65">
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Objective</mat-label>
+                <mat-select formControlName="objective" required>
+                  <mat-option *ngFor="let obj of objectives" [value]="obj.value">
+                    {{obj.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Call To Action</mat-label>
+                <mat-select formControlName="call_to_action" required>
+                  <mat-option *ngFor="let cta of callToActions" [value]="cta.value">
+                    {{cta.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Billing Event</mat-label>
+                <mat-select formControlName="billing_event" required>
+                  <mat-option *ngFor="let event of billingEvents" [value]="event.value">
+                    {{event.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Delivery Method</mat-label>
+                <mat-select formControlName="delivery_method" required>
+                  <mat-option *ngFor="let method of deliveryMethods" [value]="method.value">
+                    {{method.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Optimization Goal</mat-label>
+                <mat-select formControlName="optimization_goal" required>
+                  <mat-option *ngFor="let goal of optimizationGoals" [value]="goal.value">
+                    {{goal.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Conversion Event</mat-label>
+                <mat-select formControlName="conversion_event" required>
+                  <mat-option *ngFor="let event of conversionEvents" [value]="event.value">
+                    {{event.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Device Platforms</mat-label>
+                <mat-select formControlName="device_platforms" multiple required>
+                  <mat-option *ngFor="let platform of devicePlatforms" [value]="platform.value">
+                    {{platform.display}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Publisher Platforms</mat-label>
+                <mat-select formControlName="publisher_platforms" multiple required>
+                  <mat-option *ngFor="let platform of publisherPlatforms" [value]="platform.id">
+                    {{platform.code}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Platform Positions</mat-label>
+                <mat-select formControlName="publisher_platform_positions" multiple required>
+                  <mat-option *ngFor="let position of platformPositions" [value]="position.id">
+                    {{position.code}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- Country Settings -->
+        <h3>Country Settings</h3>
+        <div formGroupName="country_settings">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Country</mat-label>
+              <mat-select formControlName="country" multiple required>
+                <mat-form-field appearance="outline" class="search-input">
+                  <input matInput (keyup)="filterCountries($event)" placeholder="Search countries...">
+                </mat-form-field>
+                <mat-option *ngFor="let country of filteredCountries" [value]="country.code">
+                  {{country.name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div *ngFor="let countryCode of selectedCountries" [formGroup]="countrySettingsMap[countryCode]" class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Country Code</mat-label>
+              <input matInput [value]="countryCode" readonly>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bid Amount</mat-label>
+              <input matInput formControlName="bid_amount" type="number" required min="0" step="0.01">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Budget Amount</mat-label>
+              <input matInput formControlName="budget_amount" type="number" required min="0" step="0.01">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Account Currency Code</mat-label>
+              <mat-select formControlName="account_currency_code" required>
+                <mat-option *ngFor="let currency of accountCurrencyCode" [value]="currency">
+                  {{currency}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Bidding Strategy</mat-label>
+              <mat-select formControlName="bidding_strategy" required>
+                <mat-option *ngFor="let strategy of biddingStrategies" [value]="strategy.id">
+                  {{strategy.code}} - {{strategy.name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button 
+                color="primary" 
+                style="background-color:#1b84ff" 
+                type="submit"
+                [disabled]="!fbaForm.valid">
+          Update Settings
+        </button>
+        <button mat-raised-button color="primary" style="background-color:#1b84ff;margin-left: 15px;" (click)="goBack()">
+          Back
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div> 

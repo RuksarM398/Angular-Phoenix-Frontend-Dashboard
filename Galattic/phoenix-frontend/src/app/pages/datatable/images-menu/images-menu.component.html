@@ -1,0 +1,117 @@
+<div class="row form-fields-row">
+  <div *ngIf="isLoading" class="overlay_page"></div>
+
+  <!-- Spinner -->
+  <div *ngIf="isLoading" class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading"></div>
+  
+  <div class="filter-width-single col-sm-2">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Networks</mat-label>
+      <mat-select [(ngModel)]="selectedNetworks" multiple placeholder="Choose options">
+        <mat-option *ngFor="let network of networks" [value]="network.id">
+          {{ network.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single col-sm-2">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Partners</mat-label>
+      <mat-select [(ngModel)]="selectedPartners" (selectionChange)="onPartnerSelectionChange()" multiple placeholder="Choose options">
+        <mat-option *ngFor="let partner of partners" [value]="partner.id">
+          {{ partner.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-width-single col-sm-2">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Products</mat-label>
+      <mat-select [(ngModel)]="selectedProducts" multiple placeholder="Choose options">
+        <mat-option *ngFor="let product of products" [value]="product.id">
+          {{ product.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-sm-3">
+    <app-date-range-picker (dateSelected)="onDateSelected($event)"></app-date-range-picker>
+  </div>
+  
+  <div class="filter-date col-sm-1">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Min Images Linked</mat-label>
+        <input matInput placeholder="Min Images Linked" [(ngModel)]="minImagesLinked" name="minImages" value="0" />
+      </mat-form-field>
+  </div>
+
+  <div class="filter-date col-sm-1">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Max Images Linked</mat-label>
+        <input matInput placeholder="Max Images Linked" [(ngModel)]="maxImagesLinked" name="maxImages" value="0" />
+      </mat-form-field>
+  </div>
+
+  <div class="filter-date col-sm-1">
+    <button mat-button class="align-right submit-buttons" (click)="submitForm()">Submit</button>
+  </div>
+
+</div>
+
+<div class="content-container">
+
+  <div class="left-side sidebar">
+    <mat-card class="full-height">
+      <mat-card-header>
+        <mat-form-field appearance="outline">
+          <input 
+            matInput 
+            placeholder="Search for Keywords" 
+            [(ngModel)]="searchTerm" 
+            (input)="filterKeywords()" />
+        </mat-form-field>
+      </mat-card-header>
+  
+      <mat-card-content>
+        <div class="button-column">
+          <button 
+            mat-button 
+            class="full-width keyword-button" 
+            *ngFor="let keyword of filteredKeywords" 
+            [ngClass]="{'selected-keyword': selectedKeywordIds.includes(keyword.id)}" 
+            (click)="toggleKeywordSelection(keyword)">
+            {{ keyword.name }}
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  
+  <div class="right-side sidebar">
+    <mat-card appearance="outlined" class="full-height">
+      <mat-card-header>
+        <p class="lookup-p">Selected Keyword</p>
+        <mat-form-field appearance="outline">
+          <input matInput type="text" [(ngModel)]="selectedValue" placeholder="Select a value">
+        </mat-form-field>
+        <button mat-button class="align-right submit-buttons" (click)="lookupImages()">Lookup</button>
+        <button mat-button class="align-right submit-buttons" (click)="addSelectedImages()">Add Images</button>
+      </mat-card-header>      
+      <mat-card-content>
+        <mat-grid-list cols="3" rowHeight="3:3">
+          <mat-grid-tile *ngFor="let imageUrl of imagesUrls" (click)="toggleSelection(imageUrl)" [class.selected]="isSelected(imageUrl)">
+            <img [src]="imageUrl" class="grid-image" />
+            <div *ngIf="isSelected(imageUrl)" class="overlay"> ✔</div>
+          </mat-grid-tile>          
+        </mat-grid-list> 
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

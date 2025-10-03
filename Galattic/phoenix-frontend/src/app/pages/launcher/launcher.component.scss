@@ -1,0 +1,201 @@
+.launcher-container {
+  padding: 20px;
+
+  .search-form {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    mat-form-field {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    button {
+      height: 40px;
+      min-width: 120px;
+      margin-bottom: 18px;
+    }
+
+    button[mat-mini-fab] {
+      align-self: center;
+      margin-right: 16px;
+    }
+  }
+
+  // .search-input {
+  //   padding: 8px 16px;
+  //   width: calc(100% - 32px);
+    
+  //   input {
+  //     width: 100%;
+  //   }
+  // }
+
+  .mt-4 {
+    margin-top: 1.5rem;
+  }
+
+  table {
+    width: 100%;
+
+    .mat-column-actions {
+      width: 80px;
+      text-align: center;
+    }
+
+    .icon-18 {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .w-100 {
+    width: 100%;
+  }
+
+  .mat-mdc-row {
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  .mat-mdc-header-cell {
+    font-weight: bold;
+    color: white;
+    font-size: 14px !important;
+  }
+} 
+
+.mdc-data-table__header-cell, .mat-mdc-header-cell {
+  color: white;
+  font-size: 14px !important;
+}
+.mdc-data-table__cell {
+  color: #7c8fac;
+  font-size: 14px !important;
+}
+
+::ng-deep {
+  .dataTables_wrapper {
+    padding: 20px;
+    
+    .dataTables_filter {
+      margin-bottom: 20px;
+      label {
+        color: #7c8fac;
+        input {
+          background-color: transparent;
+          border: 1px solid rgb(84 93 111);
+          border-radius: 8px;
+          padding: 8px;
+          margin-left: 8px;
+          color: #7c8fac;
+        }
+      }
+    }
+
+    .dataTables_length {
+      margin-bottom: 20px;
+      label {
+        color: #7c8fac;
+        select {
+          background-color: transparent;
+          border: 1px solid rgba(0,0,0,0.12);
+          border-radius: 4px;
+          padding: 4px;
+          margin: 0 8px;
+          color: #7c8fac;
+        }
+      }
+    }
+
+    .dt-buttons {
+      margin-bottom: 20px;
+      .dt-button {
+        background-color: #1b84ff !important;
+        color: white !important;
+        border: none !important;
+        padding: 8px 16px !important;
+        border-radius: 4px !important;
+        margin-right: 8px !important;
+        cursor: pointer !important;
+        box-shadow: none !important;
+        &:hover {
+          background-color: #1565c0 !important;
+        }
+      }
+    }
+
+    table.dataTable {
+      border-collapse: collapse;
+      width: 100%;
+      
+      thead {
+        th {
+          color: white !important;
+          background-color: transparent;
+          font-weight: 500;
+          border-bottom: 1px solid rgba(0,0,0,0.12);
+          padding: 12px 8px;
+        }
+      }
+      
+      tbody {
+        td {
+          color: #7c8fac;
+          padding: 12px 8px;
+          border-bottom: 1px solid rgba(0,0,0,0.12);
+        }
+        tr:hover {
+          background-color: rgba(0,0,0,0.04);
+        }
+      }
+    }
+
+    .dataTables_info {
+      color: #7c8fac;
+      padding-top: 16px;
+    }
+
+    .dataTables_paginate {
+      padding-top: 16px;
+      .paginate_button {
+        color: #7c8fac !important;
+        padding: 6px 12px;
+        margin: 0 4px;
+        border-radius: 4px;
+        border: none !important;
+        background: none !important;
+        
+        &.current {
+          background-color: #1b84ff !important;
+          color: white !important;
+        }
+        
+        &:hover {
+          background-color: rgba(0,0,0,0.04) !important;
+          color: #7c8fac !important;
+        }
+      }
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.no-data-container {
+  text-align: center;
+  padding: 2rem;
+  color: #7c8fac;
+}
+
+.search-input {
+  margin: 8px 16px;
+  width: calc(100% - 32px);
+}

@@ -1,0 +1,231 @@
+table {
+  width: 100%;
+}
+  
+tr.example-detail-row {
+  height: 0;
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.table-responsive td, .table-responsive mat-cell{
+  padding: 0% !important;
+}
+
+.mat-mdc-form-field {
+  margin-top: 3px;
+  padding: 2px;
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  width: 50px !important;
+}
+
+.overall_performance {
+  color: #7c8fac;
+}
+
+.table-responsive td, .table-responsive mat-cell{
+  font-size: 12px;
+  text-align: center;
+}
+
+#expand_div{
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.form-fields-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.form-fields-row .col-lg-3 {
+  flex: 1;
+  max-width: 108px;
+  padding: 0px;
+}
+
+.mdc-data-table__cell, .mdc-data-table__header-cell {
+  font-size: 10px !important;
+  text-align: center !important;
+  padding: 0px !important;
+}
+
+.table-responsive {
+  overflow: auto;
+}
+
+.mat-header-cell, .mat-cell {
+  text-align: left;
+  padding: 8px;
+}
+
+::ng-deep .mat-datepicker-content .mat-calendar {
+  width: 233px !important;
+  height: 270px !important;
+}
+
+.filter-margins {
+  margin-top: 5px;
+  margin-bottom: 40px;
+}
+
+.filter-date {
+  width: 200px !important;
+}
+
+.date_created_from {
+  width: 240px !important;
+}
+
+.filter-width-single {
+  width: 181px !important;
+}
+
+.filter-width {
+  width: 206px !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  height: 37px !important;
+}
+
+::ng-deep .mat-mdc-icon-button.mat-mdc-button-base {
+  --mdc-icon-button-state-layer-size: 45px;
+  width: var(--mdc-icon-button-state-layer-size);
+  height: var(--mdc-icon-button-state-layer-size);
+  padding: 4px;
+}
+
+.filter-width-3rdRow {
+  width: 200px !important;
+  margin-top: -5px !important;
+  margin-bottom: 40px ;
+}
+
+.btn-small {
+  padding: 5px 11px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.multiplication {
+  margin-top: 15px;
+}
+
+.inputFont {
+  font-size: 10px !important;
+}
+
+.positive {
+  color: green;
+}
+
+.negative {
+  color: red;
+}
+
+.search-input {
+  width: 175px !important;
+  font-size: 10px !important;
+  margin-top: 0px !important;
+  margin-bottom: -22px !important;
+}
+
+::ng-deep .custom-dropdown-width {
+  min-width: 175px !important;
+  width: auto !important;
+  overflow-x: hidden !important;
+}
+
+::ng-deep .custom-dropdown-width::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+::ng-deep .custom-dropdown-width::-webkit-scrollbar-thumb {
+  background-color: #aaa !important;
+  border-radius: 2px !important;
+}
+
+::ng-deep .custom-dropdown-width::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::ng-deep div.mat-mdc-select-panel {
+  padding: 0px !important;
+}
+
+::ng-deep .custom-bidding-width {
+  min-width: 185px !important;
+  width: auto !important;
+}
+
+.search-bidding-input {
+  width: 185px !important;
+}
+
+.custom-bid-budget-width {
+  width: 40px !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+::ng-deep .mat-mdc-select-arrow-wrapper {
+  display: none !important;
+}
+
+::ng-deep .mat-mdc-option .mdc-list-item__primary-text {
+  font-size: 10px !important;
+}
+
+::ng-deep .red-toggle .mdc-switch__handle::before {
+  background-color: red !important;
+}
+
+::ng-deep .custom-bid-budget-width > .mat-mdc-text-field-wrapper{
+  padding: 0 0 0 6px !important;
+}
+
+::ng-deep .highlight-border .mat-mdc-text-field-wrapper {
+  border: 2px solid rgb(0, 68, 255) !important;
+  border-radius: 10px;
+}
+
+::ng-deep .error-snackbar.mat-mdc-snack-bar-container {
+  font-weight: bold;
+  text-align: center;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+  color: white !important;
+  background-color: #d32f2f !important;
+}
+
+::ng-deep .mat-mdc-snackbar-surface {
+  height: 30px !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  line-height: 1 !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action:not(:disabled).mat-unthemed {
+  color: white !important;
+  background-color: #d32f2f !important;
+  height: 30px !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container{
+  margin: 450px !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mdc-snackbar__label {
+  font-size: 12px !important;
+}

@@ -1,0 +1,59 @@
+export const columnsToDisplay1 = [
+    'date', 
+    'revenue', 
+    'cost', 
+    'profit', 
+    'roi', 
+    'clicksin_r', 
+    'clicksin_c', 
+    'clicksout_r', 
+    'clicksout_c', 
+    'cir', 
+    'cor', 
+    'ctr_r', 
+    'ctr_c', 
+    'cpc_r', 
+    'cpc_c', 
+    'cpa_r', 
+    'cpa_c', 
+    'bid', 
+    'budget', 
+    'rpc', 
+    'rpc_c', 
+    'rps'
+];
+
+export const columnsToDisplay2 = [
+    'date',
+    'revenue', 
+    'cost', 
+    'profit', 
+    'roi', 
+    'clicksin_r', 
+    'clicksin_c', 
+    'clicksout_r', 
+    'clicksout_c', 
+    'cir', 
+    'cor', 
+    'ctr_r', 
+    'ctr_c', 
+    'cpc_r', 
+    'cpc_c', 
+    'cpa_r', 
+    'cpa_c', 
+    'bid', 
+    'budget', 
+    'rpc', 
+    'rpc_c', 
+    'rps'
+];
+
+export const columnsToDisplay3 = [
+    'date', 
+    'type', 
+    'old', 
+    'new', 
+    'message', 
+    'current_status', 
+    'by'
+];

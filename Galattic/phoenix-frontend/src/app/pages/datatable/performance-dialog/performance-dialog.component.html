@@ -1,0 +1,490 @@
+<mat-dialog-content class="p-16">  
+  <div class="table-section mt-16" >
+    <h3 class="table-title">Daily Performance</h3>
+    <div class="table-responsive">
+      <div class="container-class">
+        <div class="row form-fields-row">
+          <div class="row-items">
+            <mat-slide-toggle
+            [checked]="daily_performance_pervious_days.route_hash.main_entities[0].status === 'ACTIVE'"
+            [ngClass]="{ 'red-toggle': daily_performance_pervious_days.route_hash.main_entities[0].status === 'REMOVED' }"
+            (change)="toggleOptimization($event, daily_performance_pervious_days)"
+            [disabled]="
+              daily_performance_pervious_days.route_hash.main_entities[0].status === 'REMOVED' || 
+              daily_performance_pervious_days.route_hash.main_entities[0].state_is_status_dirty
+            "
+            >
+          </mat-slide-toggle>
+          </div>
+          <div class="row-bidding-item">
+            <label>Bidding Strategy</label>
+            <mat-form-field class="w-100 table-option" appearance="outline" [ngClass]="{'highlight-border': daily_performance_pervious_days.biddingHighlight}">
+              <mat-select
+                #biddingInput
+                class="inputFont"
+                [id]="daily_performance_pervious_days.route_hash.id + '_' + daily_performance_pervious_days.id"
+                panelClass="custom-bidding-width"
+                [(ngModel)]="daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.id"
+                (openedChange)="onBiddingSelectOpened($event, daily_performance_pervious_days)"
+                (selectionChange)="onBiddingStrategyChange($event, daily_performance_pervious_days)"
+                (keydown.enter)="onEnterKeyPress($event, daily_performance_pervious_days, biddingInput.value)"
+                [disabled]="!daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.is_bid_handled || daily_performance_pervious_days.route_hash.main_entities[0].status === 'REMOVED'"
+              >
+                <mat-form-field class="search-bidding-input">
+                  <input matInput [(ngModel)]="searchbiddingStrategies" placeholder="Search bidding Strategy...." (input)="searchTableBiddingStrategies(daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.dealer.id)">
+                </mat-form-field>
+                <mat-option *ngFor="let BidStrategy of filteredbiddingStrategies[daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.dealer.id]" [value]="BidStrategy.id">
+                  {{ BidStrategy.code }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          
+          <div class="row-bid-Budget-items">
+            <span>Bid</span>
+            <div class="overall_performance">{{overallPerformance?.avg_prop_bid_amount}}</div>
+            <mat-form-field appearance="outline" [ngClass]="{'highlight-border': daily_performance_pervious_days.bidHighlight}">
+              <input  
+              #bidInput
+              matInput
+              class="inputFont"
+              [id]="daily_performance_pervious_days.route_hash.id + '_bid_' + daily_performance_pervious_days.id"
+              [(ngModel)]="daily_performance_pervious_days.route_hash.main_entities[0].bid_amount" 
+              type="number" 
+              step="0.01" 
+              placeholder="Enter Bid" 
+              min="0"
+              (focus)="storeOldBidValue(daily_performance_pervious_days)"
+              (blur)="onBidChange(daily_performance_pervious_days, bidInput.value)"
+              (keydown.enter)="onEnterKeyPress($event, daily_performance_pervious_days, bidInput.value)"
+              [readonly]="!daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.is_bid_handled"
+              [disabled]="
+                !daily_performance_pervious_days.route_hash.main_entities[0].bidding_strategy.is_bid_handled || 
+                daily_performance_pervious_days.route_hash.main_entities[0].status === 'REMOVED' || 
+                daily_performance_pervious_days.disableBidInput || 
+                daily_performance_pervious_days.route_hash.main_entities[0].state_is_bidding_dirty
+              "
+            >
+            </mat-form-field>
+          </div>
+          
+          <div class="row-bid-Budget-items">
+            <span>Budget</span>
+            <div class="overall_performance">{{overallPerformance?.avg_prop_budget_amount}}</div>
+            <mat-form-field appearance="outline" [ngClass]="{'highlight-border': daily_performance_pervious_days.budgetHighlight}">
+              <input
+                #budgetInput  
+                matInput
+                class="inputFont"
+                [(ngModel)]="daily_performance_pervious_days.route_hash.main_entities[0].budget_amount" 
+                type="number" 
+                step="0.01" 
+                placeholder="Enter Budget" 
+                min="0"
+                (focus)="storeOldBudgetValue(daily_performance_pervious_days)"
+                (blur)="onBudgetChange(daily_performance_pervious_days, budgetInput.value)"
+                (keydown.enter)="onEnterKeyPress($event, daily_performance_pervious_days, budgetInput.value)"
+                [disabled]="
+                  daily_performance_pervious_days.route_hash.main_entities[0].status === 'REMOVED' || 
+                  daily_performance_pervious_days.disableBudgetInput || 
+                  daily_performance_pervious_days.route_hash.main_entities[0].state_is_budget_dirty
+                "
+              >
+            </mat-form-field>
+          </div>
+          
+          <div class="row-items">
+            <button mat-stroked-button color="warn" class="btn-small" 
+              (click)="deleteMainEntity(daily_performance_pervious_days.route_hash.main_entities[0].id)">
+              <mat-icon>delete</mat-icon>Delete
+            </button>
+          </div>
+        </div>
+      </div>
+      <table 
+          mat-table 
+          [dataSource]="dataSource1" 
+          class="w-100"
+          multiTemplateDataRows
+        >
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Date</th>
+          <td mat-cell *matCellDef="let element">{{  element.date }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="revenue">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Revenue
+            <div class="overall_performance">{{overallPerformance.sum_revenue_amount_net}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.revenue_amount_net }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cost">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Cost
+            <div class="overall_performance">{{overallPerformance.sum_cost_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cost_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="profit">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Profit
+            <div class="overall_performance">{{overallPerformance.sum_profit}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.profit }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="roi">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            ROI
+            <div class="overall_performance">{{overallPerformance.avg_roi}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.roi }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Clicksin(R)
+            <div class="overall_performance">{{overallPerformance.sum_clicks_in_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Clicksin(C)
+            <div class="overall_performance">{{overallPerformance.sum_clicks_in_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            clicksout(R)
+            <div class="overall_performance">{{overallPerformance.sum_clicks_out_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            clicksout(c)
+            <div class="overall_performance">{{overallPerformance.sum_clicks_out_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cir">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CIR
+            <div class="overall_performance">{{overallPerformance.avg_clicks_in_ratio}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cor">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            COR
+            <div class="overall_performance">{{overallPerformance.avg_clicks_out_ratio}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ctr_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CTR(R)
+            <div class="overall_performance">{{overallPerformance.avg_ctr_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.ctr_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ctr_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CTR(C)
+            <div class="overall_performance">{{overallPerformance.avg_ctr_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.ctr_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CPC(R)
+            <div class="overall_performance">{{overallPerformance.avg_cpc_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cpc_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CPC(C)
+            <div class="overall_performance">{{overallPerformance.avg_cpc_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_r">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CPA(R)
+            <div class="overall_performance">{{overallPerformance.avg_cpa_r}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cpa_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            CPA(C)
+            <div class="overall_performance">{{overallPerformance.avg_cpa_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.cpa_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="bid">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Bid
+            <div class="overall_performance">{{overallPerformance.avg_prop_bid_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].bid_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="budget">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            Budget
+            <div class="overall_performance">{{overallPerformance.avg_prop_budget_amount}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].budget_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            RPC
+            <div class="overall_performance">{{overallPerformance.avg_rpc}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.rpc }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc_c">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            RPC(C)
+            <div class="overall_performance">{{overallPerformance.avg_rpc_c}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.rpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rps">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">
+            RPS
+            <div class="overall_performance">{{overallPerformance.avg_rps}}</div>
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.rps }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay1"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay1;"></tr>
+      </table>
+      <mat-paginator 
+        #paginator1 
+        [length]="dailyDataTable.length" 
+        [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 25]" 
+        showFirstLastButtons
+      >
+      </mat-paginator>
+    </div>
+  </div>
+
+  <!-- Second Table -->
+  <div class="table-section mt-16">
+    <h3 class="table-title">Hourly Performance</h3>
+    <div class="table-responsive">
+      
+      <div class="filter-container mt-2">
+        <mat-form-field class="filter-width" appearance="outline">
+          <input matInput placeholder="Last hour..." [(ngModel)]="filterValue2" />
+        </mat-form-field>
+      
+        <button mat-raised-button color="primary" (click)="applyHourlyFilter()">Search</button>
+      </div>
+     
+
+      <table  mat-table [dataSource]="dataSource2" class="w-100"
+        multiTemplateDataRows>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Date</th>
+          <td mat-cell *matCellDef="let element">{{ element.created_on_datetime | date : 'yyyy-mm-dd' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="revenue">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Revenue</th>
+          <td mat-cell *matCellDef="let element">{{ element.revenue_amount_net }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cost">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Cost</th>
+          <td mat-cell *matCellDef="let element">{{ element.cost_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="profit">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Profit</th>
+          <td mat-cell *matCellDef="let element">{{ element.profit }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="roi">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">ROI</th>
+          <td mat-cell *matCellDef="let element">{{ element.roi }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_r">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Clicksin(R)</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksin_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Clicksin(C)</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_r">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">clicksout(R)</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="clicksout_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">clicksout(c)</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cir">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">CIR</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_in_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cor">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">COR</th>
+          <td mat-cell *matCellDef="let element">{{ element.clicks_out_ratio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ctr_r">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CTR(R)</th>
+          <td mat-cell *matCellDef="let element">{{ element.ctr_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ctr_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CTR(C)</th>
+          <td mat-cell *matCellDef="let element">{{ element.ctr_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_r">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CPC(R)</th>
+          <td mat-cell *matCellDef="let element">{{ element.cpc_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpc_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CPC(C)</th>
+          <td mat-cell *matCellDef="let element">{{ element.cpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_r">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CPA(R)</th>
+          <td mat-cell *matCellDef="let element">{{ element.cpa_r }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cpa_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">CPA(C)</th>
+          <td mat-cell *matCellDef="let element">{{ element.cpa_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="bid">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Bid</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].bid_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="budget">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Budget</th>
+          <td mat-cell *matCellDef="let element">{{ element.route_hash.main_entities[0].budget_amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">RPC</th>
+          <td mat-cell *matCellDef="let element">{{ element.rpc }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rpc_c">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">RPC(C)</th>
+          <td mat-cell *matCellDef="let element">{{ element.rpc_c }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rps">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">RPS</th>
+          <td mat-cell *matCellDef="let element">{{ element.rps }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay2"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay2;"></tr>
+      </table>
+
+      <mat-paginator #paginator2 [length]="hourlyDataTable.length" [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>
+
+  <!-- Third Table -->
+  <div class="table-section mt-16">
+    <h3 class="table-title">Optimization History</h3>
+    <div class="table-responsive">
+      <table mat-table [dataSource]="dataSource3" class="w-100"
+        multiTemplateDataRows>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Date</th>
+          <td mat-cell *matCellDef="let element">{{ element.created_on_datetime | date: 'yyyy-MM-dd' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">Type</th>
+          <td mat-cell *matCellDef="let element">{{ element.optimization_type }}</td>
+        </ng-container>
+        <ng-container matColumnDef="old">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Old</th>
+          <td mat-cell *matCellDef="let element">{{ element.old_value }}</td>
+        </ng-container>
+        <ng-container matColumnDef="new">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">New</th>
+          <td mat-cell *matCellDef="let element">{{ element.new_value }}</td>
+        </ng-container>
+        <ng-container matColumnDef="message">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Message</th>
+          <td mat-cell *matCellDef="let element">{{ element.message }}</td>
+        </ng-container>
+        <ng-container matColumnDef="current_status">
+          <th mat-header-cell *matHeaderCellDef
+            class="f-s-16 f-w-600">Current Status</th>
+          <td mat-cell *matCellDef="let element">{{ element.current_status
+            }}</td>
+        </ng-container>
+        <ng-container matColumnDef="by">
+          <th mat-header-cell *matHeaderCellDef class="f-s-16 f-w-600">By</th>
+          <td mat-cell *matCellDef="let element">{{ element.created_by_user.username }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay3"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay3;"></tr>
+      </table>
+      <mat-paginator #paginator3 [length]="optimizationDataTable.length" [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>
+</mat-dialog-content>

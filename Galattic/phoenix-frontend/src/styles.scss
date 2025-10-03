@@ -1,0 +1,93 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.dark-theme{
+    --mdc-filled-text-field-container-color: #152332 !important;
+  }
+  
+//Date picker & Date range picker css
+
+.date-picker {
+    background-color: #192838;
+    padding: 2px;
+    border: 1px solid rgba(50, 75, 96, 0.6784313725);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 4px;
+}
+  
+.date-range-picker {
+    background-color: #192838;
+    padding: 2px;
+    border: 1px solid #324b60ad;
+    border-radius: 9px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+  
+input {
+    padding: 6px;
+    text-align: left;
+    border: none;
+    background-color: #192838 !important;
+    color: #7c8fac !important;
+}
+  
+  
+.flatpickr-calendar {
+    background: #192838 !important;
+    color: #7c8fac !important;
+    box-shadow: 1px 0 0 #e6e6e654, -1px 0 0 #e6e6e654, 0 1px 0 #e6e6e654, 0 -1px 0 #e6e6e654, 0 3px 13px rgba(0, 0, 0, 0.08) !important;
+}  
+    
+.flatpickr-day {
+    color: #7c8fac !important;
+}
+  
+.flatpickr-months {
+    color: #7c8fac !important;
+}
+    
+.flatpickr-day.flatpickr-disabled, 
+.flatpickr-day.flatpickr-disabled:hover, 
+.flatpickr-day.prevMonthDay, 
+.flatpickr-day.nextMonthDay, 
+.flatpickr-day.notAllowed, 
+.flatpickr-day.notAllowed.prevMonthDay, 
+.flatpickr-day.notAllowed.nextMonthDay {
+    color: #686d73 !important;
+}
+    
+span.flatpickr-weekday, .flatpickr-months .flatpickr-month {
+    color: #7c8fac !important;
+}
+
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange, .flatpickr-day.inRange {
+    background: #4f5a67 !important;
+    border-color: #95979a !important;
+}
+  
+.flatpickr-day.inRange {
+    box-shadow: -5px 0 0 #4f5a67, 5px 0 0 #4f5a67 !important;
+}
+
+.flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month {
+    color:#ffffffdb !important;
+    fill: #ffffffdb !important;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg, .flatpickr-months .flatpickr-next-month:hover svg {
+    color:#ffffff8f !important;
+    fill: #ffffff8f !important;
+}
+
+.flatpickr-current-month {
+    font-size: 112% !important;
+}
+
+.dark-theme .mdc-list-item__primary-text {
+    color: #7c8fac !important;
+    font-size: 10px;
+    font-weight: bold;
+}

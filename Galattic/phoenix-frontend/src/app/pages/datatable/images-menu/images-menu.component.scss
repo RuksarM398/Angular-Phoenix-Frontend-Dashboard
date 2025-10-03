@@ -1,0 +1,147 @@
+.content-container {
+  display: flex;
+  align-items: stretch;
+  height: 100vh;
+}
+
+.left-side {
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  height: 80vh; 
+}
+
+.right-side {
+  flex-grow: 1; 
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  height: 80vh; 
+}
+
+.full-height {
+  height: auto;
+}
+
+.button-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.align-right {
+  margin-left: 10px;
+}
+
+.mat-grid-list {
+  flex-grow: 1;  
+  overflow: auto; 
+}
+
+.dark-theme .mat-mdc-card, .dark-theme .mat-mdc-table, .dark-theme .cal-week-view, .dark-theme .cal-week-view .cal-hour-odd, .dark-theme .mat-datepicker-content, .dark-theme .mat-stepper-horizontal, .dark-theme .mat-stepper-vertical{
+  background-color:#192838 !important;
+  padding: 20px 30px 0;
+}
+
+.mdc-button{
+  border: 1px solid;
+}
+
+.lookup-p{
+  margin-left: 7px;
+  margin-right: 11px;
+  color: #7c8fac !important;
+  margin-top: 9px;
+}
+
+.grid-image {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.2s;
+  padding: 5% !important;
+  border-radius: 10%;
+}
+
+.selected {
+  border: 3px solid rgb(27 132 255);
+}
+
+.overlay {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgb(27 132 255);
+  color: white;
+  padding: 5px;
+  border-radius: 50%;
+  margin: 5%;
+}
+
+.selectedkeyword{
+  background-color: #2196F3;
+  color: white;
+}
+
+.keyword-button {
+  text-align: left;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.keyword-button:hover {
+  background-color: #194475;
+  color: white !important;
+}
+
+.selected-keyword {
+  background-color: rgb(27, 132, 255) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.overlay_page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  padding: 0px !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+.submit-buttons{
+  background-color: rgb(27, 132, 255) !important;
+  color: white !important;
+  border-color: #7c8fac !important;
+}
+
+::ng-deep .mat-mdc-icon-button.mat-mdc-button-base {
+  --mdc-icon-button-state-layer-size: 40px;
+  width: var(--mdc-icon-button-state-layer-size);
+  height: var(--mdc-icon-button-state-layer-size);
+  padding: 4px;
+}

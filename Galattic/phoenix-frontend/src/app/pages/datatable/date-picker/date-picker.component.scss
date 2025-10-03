@@ -1,0 +1,19 @@
+:host ::ng-deep .form-control.input {
+  width: 170px;
+  text-align: left;
+  border: none;
+  background-color: #192838 !important;
+  color: #7c8fac !important;
+  font-size: 14px;
+  font-family: Poppins;
+}
+  
+:host ::ng-deep .form-control.input::placeholder {
+  color: #7c8fac !important;
+}
+  
+:host ::ng-deep input:focus, 
+:host ::ng-deep input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
